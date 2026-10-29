@@ -1,0 +1,9 @@
+{
+  "name": "Criba",
+  "short_name": "Criba",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1c1c1e",
+  "theme_color": "#1c1c1e"
+}

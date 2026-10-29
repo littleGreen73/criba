@@ -1,0 +1,32 @@
+# --- Sistema y editores ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Secretos y configuración local (principio VIII) ---
+.env
+.env.*
+!.env.example
+config.yaml
+!config.example.yaml
+client_secret*.json
+*.key
+
+# --- Datos locales ---
+data/
+cache/
+models/
+logs/
