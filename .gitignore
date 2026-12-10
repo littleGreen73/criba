@@ -30,3 +30,7 @@ data/
 cache/
 models/
 logs/
+
+# --- Web de documentación (se genera en CI) ---
+_site-src/
+_site/
