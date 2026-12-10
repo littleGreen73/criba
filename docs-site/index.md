@@ -3,6 +3,7 @@ title: Criba
 description: Criba revisa tus fotos en tu propio equipo, aparta duplicados y fotos malas y las lleva a Apple Fotos. Nada sale del equipo.
 ---
 <div class="hero">
+  <picture class="hero-brujula"><source srcset="assets/marca/rumbo-norte-brujula-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="assets/marca/rumbo-norte-brujula-claro.svg" alt="" width="120" height="120"></picture>
   <span class="pill">Esqueleto · fase 0 pendiente</span>
   <h1>Criba</h1>
   <p class="lead">Tus fotos, sin duplicados ni capturas olvidadas, en un solo sitio. Todo se hace en tu equipo.</p>
