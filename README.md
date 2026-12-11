@@ -9,7 +9,7 @@ La app de **Criba**: una sola **PWA** con dos ediciones según la licencia.
 
 Todo el trabajo lo hace el motor **[CribaEngine](https://github.com/littleGreen73/cribaengine)**, que corre en el equipo del usuario y sirve esta PWA. Nada sale del equipo.
 
-> **Estado:** esqueleto. `pwa/` tiene una página de marcador y el manifest. La PWA real (servida por el motor, con `GET /capacidades`, manifest y service worker) se hace en la fase 0 de Criba, con su spec aprobada.
+> **Estado:** fase 0 cerrada (11/12/2026). `pwa/` es la carcasa real: la sirve el motor (CribaEngine `v0.0.1`), lee `GET /api/v1/capacidades`, tiene manifest, service worker y el tema Software Factory. Guía: [la PWA](docs/pwa.md). Web: [littlegreen73.github.io/criba](https://littlegreen73.github.io/criba/).
 
 ## Desarrollo
 
@@ -21,13 +21,13 @@ PROYECTOS/criba/
 └── criba/         # esta app
 ```
 
-La app dependerá del motor en una versión fija (`cribaengine @ git+https://github.com/littleGreen73/cribaengine@vX.Y.Z`). En desarrollo se instala en modo editable desde la carpeta hermana:
+La app depende del motor en una versión fija (`cribaengine @ git+https://github.com/littleGreen73/cribaengine@v0.0.1`). En desarrollo, el motor sirve directamente la carpeta hermana `../criba/pwa`:
 
 ```bash
-uv pip install -e "../cribaengine[todo,dev]"
+cd ../cribaengine
+uv sync --all-extras
+uv run criba serve
 ```
-
-Los extras `todo` y `dev` llegan con la fase 0.
 
 ## Documentación
 

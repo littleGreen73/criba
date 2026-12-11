@@ -10,6 +10,7 @@ repository: littleGreen73/criba
 tema: rumbo-norte
 nav:
   - { url: /, titulo: Inicio }
+  - { url: /docs/pwa.html, titulo: La PWA }
   - { url: /README.html, titulo: README }
   - { url: "https://littlegreen73.github.io/cribaengine/", titulo: CribaEngine }
 markdown: kramdown
