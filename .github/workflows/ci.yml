@@ -1,0 +1,31 @@
+name: CI
+# Comprobaciones de la PWA (TEC-01 ADR-C10). Sin build: se valida lo que se sirve tal cual.
+# No bloquea la fusión: main no tiene protección (DEC-02 n.º 12).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pwa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manifest y página de entrada
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          pwa = pathlib.Path("pwa")
+          m = json.loads((pwa / "manifest.webmanifest").read_text(encoding="utf-8"))
+          faltan = [k for k in ("name", "short_name", "start_url", "display", "lang") if k not in m]
+          if faltan:
+              sys.exit(f"Al manifest le faltan: {', '.join(faltan)}")
+          html = (pwa / "index.html").read_text(encoding="utf-8")
+          for trozo in ('lang="es"', 'rel="manifest"'):
+              if trozo not in html:
+                  sys.exit(f"index.html no tiene {trozo}")
+          print("PWA correcta")
+          PY
