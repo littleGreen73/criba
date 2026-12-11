@@ -4,20 +4,83 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Criba</title>
+  <meta name="description" content="Criba: ordena tus fotos y documentos en tu propio equipo.">
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1c1c1e">
-  <style>
-    :root { color-scheme: light dark; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: Canvas; color: CanvasText; }
-    main { text-align: center; padding: 16px; }
-    h1 { font-size: 2rem; margin: 0 0 .5rem; }
-    p { opacity: .7; margin: 0; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="icono.svg">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050506" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="estilo.css">
+  <script>
+    // Tema antes de pintar: el elegido en este navegador o el del sistema (DEC-03).
+    (function () {
+      var t = null; try { t = localStorage.getItem("criba-tema"); } catch (e) {}
+      if (t !== "claro" && t !== "oscuro") t = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+      if (t === "oscuro") document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Criba</h1>
-    <p>La app estará aquí. El motor (CribaEngine) servirá esta página en la fase 0.</p>
-  </main>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="logo" aria-hidden="true">◇</span><span id="marca">Criba</span></div>
+      <div class="live off" id="vivo" role="status"><span class="dot2"></span><span id="vivo-texto">Conectando con el motor…</span></div>
+    </header>
+
+    <div class="card bad" id="aviso-motor" hidden>
+      <div class="label">Sin motor</div>
+      <p class="h3">El motor de Criba no responde</p>
+      <p class="sub">Criba trabaja en tu ordenador. Arranca el motor en una terminal con <code>criba serve</code>
+        y vuelve a abrir la app. Si lo abres desde otro dispositivo, el ordenador tiene que estar encendido.</p>
+      <p><button class="btn sm" id="reintentar" type="button">Reintentar</button></p>
+    </div>
+
+    <div class="card alert" id="aviso-sesion" hidden>
+      <div class="label">Sin sesión</div>
+      <p class="h3">Hace falta un enlace de acceso</p>
+      <p class="sub">Por seguridad, Criba solo se abre con un enlace de un solo uso. En una terminal de este
+        ordenador, escribe <code>criba abrir</code>.</p>
+    </div>
+
+    <div class="card alert" id="aviso-http" hidden>
+      <div class="label">Sin HTTPS</div>
+      <p class="sub">Desde otro dispositivo sin HTTPS, Criba se ve como web pero no se instala ni abre sin conexión.
+        Para usarla en el móvil hará falta Tailscale Serve (llega en una versión posterior).</p>
+    </div>
+
+    <div id="app" hidden>
+      <div class="toolbar">
+        <nav class="tabs" role="tablist" aria-label="Secciones" id="pestanas"></nav>
+      </div>
+      <section id="inicio" class="on" role="tabpanel">
+        <div class="grid">
+          <div class="card"><div class="label">Edición</div><div class="kpi" id="edicion">—</div><div class="sub" id="licencia"></div></div>
+          <div class="card"><div class="label">Motor</div><div class="kpi" id="version">—</div><div class="sub" id="perfil"></div></div>
+          <div class="card"><div class="label">Módulos</div><div class="chips" id="modulos"></div></div>
+        </div>
+        <div class="card">
+          <div class="label">Primeros pasos</div>
+          <p class="h3">Todavía no hay ninguna fuente</p>
+          <p class="sub">Las pantallas para añadir Google Fotos, un Takeout o una carpeta llegan en las próximas fases.
+            Mientras tanto puedes indexar desde la terminal con <code>criba indexar &lt;ruta&gt;</code>.</p>
+        </div>
+      </section>
+      <section id="fotos" role="tabpanel">
+        <div class="card"><p class="h3">Fotos</p><p class="sub">Duplicados, ráfagas y fotos borrosas llegan en la fase 2.</p></div>
+      </section>
+      <section id="documentos" role="tabpanel">
+        <div class="card"><p class="h3">Documentos</p><p class="sub">La búsqueda y la consolidación de documentos llegan en la fase 3.</p></div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Criba · todo se queda en tu equipo</span>
+      <div class="seg" role="group" aria-label="Tema">
+        <button type="button" data-tema="claro">Claro</button>
+        <button type="button" data-tema="oscuro">Oscuro</button>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
 </body>
 </html>
