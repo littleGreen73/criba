@@ -1,9 +1,17 @@
 {
   "name": "Criba",
   "short_name": "Criba",
+  "description": "Ordena tus fotos y documentos en tu propio equipo.",
   "lang": "es",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#1c1c1e",
-  "theme_color": "#1c1c1e"
+  "background_color": "#F6F7F9",
+  "theme_color": "#4F46E5",
+  "icons": [
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
