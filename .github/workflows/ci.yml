@@ -29,3 +29,5 @@ jobs:
                   sys.exit(f"index.html no tiene {trozo}")
           print("PWA correcta")
           PY
+      - name: Flujo de análisis local de la PWA
+        run: node --test pwa/test-app.cjs

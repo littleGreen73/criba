@@ -60,13 +60,42 @@
         </div>
         <div class="card">
           <div class="label">Primeros pasos</div>
-          <p class="h3">Todavía no hay ninguna fuente</p>
-          <p class="sub">Las pantallas para añadir Google Fotos, un Takeout o una carpeta llegan en las próximas fases.
-            Mientras tanto puedes indexar desde la terminal con <code>criba indexar &lt;ruta&gt;</code>.</p>
+          <p class="h3">Empieza con una fuente local</p>
+          <p class="sub">Abre la pestaña Fotos para analizar un ZIP de Google Takeout o una carpeta ya descomprimida.</p>
         </div>
       </section>
       <section id="fotos" role="tabpanel">
-        <div class="card"><p class="h3">Fotos</p><p class="sub">Duplicados, ráfagas y fotos borrosas llegan en la fase 2.</p></div>
+        <div class="card">
+          <p class="h3">Analizar un Takeout o una carpeta local</p>
+          <p class="sub">Indica una ruta por línea. Se admiten archivos ZIP de Takeout y carpetas ya descomprimidas.</p>
+          <form id="takeout-form">
+            <label class="field-label" for="takeout-rutas">Rutas locales del ordenador que ejecuta CribaEngine</label>
+            <textarea id="takeout-rutas" rows="3" spellcheck="false" autocomplete="off"
+              placeholder="C:\Users\Ana\Downloads\takeout-001.zip&#10;C:\Users\Ana\Pictures\Takeout"></textarea>
+            <p class="sub">Por seguridad del navegador, pega la ruta completa en vez de elegir archivos. Las carpetas se leen sin modificar sus originales; los ZIP se procesan localmente en el staging de CribaEngine. No se envían fotos a servicios externos.</p>
+            <button class="btn" id="takeout-iniciar" type="submit">Iniciar análisis</button>
+          </form>
+        </div>
+        <div class="card analysis-status" id="takeout-estado" role="status" aria-live="polite" hidden>
+          <div class="label">Progreso</div>
+          <p class="h3" id="takeout-mensaje"></p>
+          <progress id="takeout-progreso" max="1" value="0" aria-label="Progreso del análisis"></progress>
+          <p class="sub" id="takeout-detalle"></p>
+        </div>
+        <div class="card bad" id="takeout-error" role="alert" hidden>
+          <div class="label">No se pudo completar</div>
+          <p id="takeout-error-mensaje"></p>
+        </div>
+        <div class="card" id="takeout-informe" hidden>
+          <div class="label">Informe del análisis</div>
+          <p class="h3" id="takeout-informe-titulo"></p>
+          <div class="grid report-grid" id="takeout-resultados"></div>
+          <div class="report-actions">
+            <a class="btn sm" id="takeout-informe-enlace" target="_blank" rel="noopener noreferrer">Abrir informe HTML</a>
+            <a class="btn sec sm" id="takeout-csv">Descargar CSV</a>
+            <a class="btn sec sm" id="takeout-json">Descargar JSON</a>
+          </div>
+        </div>
       </section>
       <section id="documentos" role="tabpanel">
         <div class="card"><p class="h3">Documentos</p><p class="sub">La búsqueda y la consolidación de documentos llegan en la fase 3.</p></div>
